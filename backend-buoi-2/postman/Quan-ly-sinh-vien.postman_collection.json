@@ -1,0 +1,99 @@
+{
+  "info": {
+    "_postman_id": "38e4aeab-d377-4f34-9b32-0b9de5c22e7b",
+    "name": "Quan-ly-sinh-vien",
+    "description": "Các request kiểm thử API Chương 2. Chạy POST tạo mới trước POST trùng mã.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET - Kiểm tra server",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "GET - Danh sách sinh viên",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/sinh-vien"
+      }
+    },
+    {
+      "name": "GET - Tìm sinh viên SV001",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/sinh-vien/SV001"
+      }
+    },
+    {
+      "name": "GET - Không tìm thấy SV999 (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/sinh-vien/SV999"
+      }
+    },
+    {
+      "name": "POST - Thêm sinh viên (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"maSV\": \"SV003\",\n  \"hoTen\": \"Nguyễn An\",\n  \"email\": \"an@example.com\",\n  \"maLop\": \"25CT114\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/sinh-vien"
+      }
+    },
+    {
+      "name": "POST - Thiếu trường email (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"maSV\": \"SV004\",\n  \"hoTen\": \"Nguyễn An\",\n  \"maLop\": \"25CT114\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/sinh-vien"
+      }
+    },
+    {
+      "name": "POST - Mã sinh viên đã tồn tại (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"maSV\": \"SV001\",\n  \"hoTen\": \"Nguyễn An\",\n  \"email\": \"an@example.com\",\n  \"maLop\": \"25CT114\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/sinh-vien"
+      }
+    }
+  ]
+}

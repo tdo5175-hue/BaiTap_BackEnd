@@ -1,0 +1,107 @@
+{
+  "info": {
+    "_postman_id": "d9483381-3f87-4a81-ae09-70b157d62b0e",
+    "name": "Quan-ly-sinh-vien-Chuong-3",
+    "description": "Smoke tests cho API Chương 3. Dùng localhost; POST SV003 chỉ chạy một lần trước khi thử POST trùng và restart.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET - Kiểm tra server",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "GET - Danh sách sinh viên (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/sinh-vien"
+      }
+    },
+    {
+      "name": "GET - Tìm SV001 (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/sinh-vien/SV001"
+      }
+    },
+    {
+      "name": "GET - Không tìm thấy SV999 (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/sinh-vien/SV999"
+      }
+    },
+    {
+      "name": "POST - Thêm SV003 (201, chạy trước khi restart)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"maSV\": \"SV003\",\n  \"hoTen\": \"Ngọc Mai\",\n  \"email\": \"ngocmai@example.com\",\n  \"maLop\": \"25CT114\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/sinh-vien"
+      }
+    },
+    {
+      "name": "POST - Trùng SV003 (409, sau khi POST thành công)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"maSV\": \"SV003\",\n  \"hoTen\": \"Ngọc Mai\",\n  \"email\": \"ngocmai@example.com\",\n  \"maLop\": \"25CT114\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/sinh-vien"
+      }
+    },
+    {
+      "name": "POST - Thiếu hoTen (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"maSV\": \"SV004\",\n  \"email\": \"sv004@example.com\",\n  \"maLop\": \"25CT114\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/sinh-vien"
+      }
+    },
+    {
+      "name": "GET - SV003 còn sau restart (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/sinh-vien/SV003"
+      }
+    }
+  ]
+}
